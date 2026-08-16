@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="100%" height="100%" style="background: #090d16; font-family: 'Segoe UI', system-ui, sans-serif;">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="roseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <!-- Title Header -->
+  <text x="600" y="45" text-anchor="middle" fill="#ffffff" font-size="24" font-weight="800" letter-spacing="1">REAL-TIME E-COMMERCE DATA PLATFORM ARCHITECTURE</text>
+  <text x="600" y="72" text-anchor="middle" fill="#94a3b8" font-size="14">Enterprise Lakehouse &amp; Warehouse Lineage (Kafka | PySpark | S3 Medallion | Snowflake | dbt | Airflow)</text>
+
+  <!-- Flow Arrows -->
+  <path d="M 180 230 L 250 230" stroke="#6366f1" stroke-width="3" stroke-dasharray="6,6" marker-end="url(#arrow)"/>
+  <path d="M 390 230 L 460 230" stroke="#06b6d4" stroke-width="3"/>
+  <path d="M 600 230 L 670 230" stroke="#10b981" stroke-width="3"/>
+  <path d="M 810 230 L 880 230" stroke="#f59e0b" stroke-width="3"/>
+  <path d="M 1020 230 L 1090 230" stroke="#f43f5e" stroke-width="3"/>
+
+  <!-- Component 1: Data Sources & Generator -->
+  <g transform="translate(40, 150)" filter="url(#shadow)">
+    <rect width="140" height="260" rx="16" fill="#121a2a" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+    <rect width="140" height="40" rx="16" fill="url(#blueGrad)"/>
+    <text x="70" y="25" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">1. SOURCES</text>
+    <text x="70" y="80" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Synthetic Data</text>
+    <text x="70" y="100" text-anchor="middle" fill="#94a3b8" font-size="11">Faker Engine</text>
+    <text x="70" y="140" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Real-Time Events</text>
+    <text x="70" y="160" text-anchor="middle" fill="#94a3b8" font-size="11">Order &amp; Payments</text>
+    <text x="70" y="200" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Edge Cases</text>
+    <text x="70" y="220" text-anchor="middle" fill="#94a3b8" font-size="11">Nulls / Duplicates</text>
+  </g>
+
+  <!-- Component 2: Streaming & Ingestion -->
+  <g transform="translate(250, 150)" filter="url(#shadow)">
+    <rect width="140" height="260" rx="16" fill="#121a2a" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+    <rect width="140" height="40" rx="16" fill="url(#blueGrad)"/>
+    <text x="70" y="25" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">2. INGESTION</text>
+    <text x="70" y="85" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Apache Kafka</text>
+    <text x="70" y="105" text-anchor="middle" fill="#94a3b8" font-size="11">Broker &amp; Topics</text>
+    <text x="70" y="155" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">PySpark</text>
+    <text x="70" y="175" text-anchor="middle" fill="#94a3b8" font-size="11">Structured Stream</text>
+    <text x="70" y="215" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Watermarking</text>
+    <text x="70" y="235" text-anchor="middle" fill="#94a3b8" font-size="11">30m Late Boundary</text>
+  </g>
+
+  <!-- Component 3: S3 Medallion Lakehouse -->
+  <g transform="translate(460, 150)" filter="url(#shadow)">
+    <rect width="140" height="260" rx="16" fill="#121a2a" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+    <rect width="140" height="40" rx="16" fill="url(#emeraldGrad)"/>
+    <text x="70" y="25" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">3. LAKEHOUSE</text>
+    <text x="70" y="75" text-anchor="middle" fill="#f59e0b" font-size="12" font-weight="700">BRONZE</text>
+    <text x="70" y="93" text-anchor="middle" fill="#94a3b8" font-size="10">Raw Ingest (Append)</text>
+    <text x="70" y="130" text-anchor="middle" fill="#06b6d4" font-size="12" font-weight="700">SILVER</text>
+    <text x="70" y="148" text-anchor="middle" fill="#94a3b8" font-size="10">Cleaned &amp; Partitioned</text>
+    <text x="70" y="185" text-anchor="middle" fill="#10b981" font-size="12" font-weight="700">GOLD</text>
+    <text x="70" y="203" text-anchor="middle" fill="#94a3b8" font-size="10">Aggregated Marts</text>
+    <text x="70" y="235" text-anchor="middle" fill="#f43f5e" font-size="11" font-weight="700">DLQ Quarantine</text>
+  </g>
+
+  <!-- Component 4: Snowflake Data Warehouse & dbt -->
+  <g transform="translate(670, 150)" filter="url(#shadow)">
+    <rect width="140" height="260" rx="16" fill="#121a2a" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+    <rect width="140" height="40" rx="16" fill="url(#amberGrad)"/>
+    <text x="70" y="25" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">4. WAREHOUSE</text>
+    <text x="70" y="85" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">Snowflake / DuckDB</text>
+    <text x="70" y="105" text-anchor="middle" fill="#94a3b8" font-size="11">RAW | STAGING | MART</text>
+    <text x="70" y="155" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">dbt Core</text>
+    <text x="70" y="175" text-anchor="middle" fill="#94a3b8" font-size="11">Staging &gt; Int &gt; Marts</text>
+    <text x="70" y="215" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Schema Tests</text>
+    <text x="70" y="235" text-anchor="middle" fill="#94a3b8" font-size="11">unique &amp; not_null</text>
+  </g>
+
+  <!-- Component 5: Orchestration -->
+  <g transform="translate(880, 150)" filter="url(#shadow)">
+    <rect width="140" height="260" rx="16" fill="#121a2a" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+    <rect width="140" height="40" rx="16" fill="url(#roseGrad)"/>
+    <text x="70" y="25" text-anchor="middle" fill="#ffffff" font-size="14" font-weight="700">5. AIRFLOW</text>
+    <text x="70" y="85" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">DAG Execution</text>
+    <text x="70" y="105" text-anchor="middle" fill="#94a3b8" font-size="11">Dependency Graph</text>
+    <text x="70" y="155" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="700">SLA Monitoring</text>
+    <text x="70" y="175" text-anchor="middle" fill="#94a3b8" font-size="11">Retries &amp; Callbacks</text>
+    <text x="70" y="215" text-anchor="middle" fill="#f8fafc" font-size="12" font-weight="600">Audit Logging</text>
+    <text x="70" y="235" text-anchor="middle" fill="#94a3b8" font-size="11">pipeline_control</text>
+  </g>
+
+  <!-- Lower Banner: Analytics Dashboard -->
+  <g transform="translate(40, 440)" filter="url(#shadow)">
+    <rect width="1100" height="110" rx="16" fill="#121a2a" stroke="rgba(255,255,255,0.1)" stroke-width="2"/>
+    <text x="550" y="35" text-anchor="middle" fill="#06b6d4" font-size="16" font-weight="800" letter-spacing="1">EXECUTIVE ANALYTICS &amp; BI DASHBOARD</text>
+    <text x="550" y="65" text-anchor="middle" fill="#f8fafc" font-size="13">Powers Real-Time Revenue Velocity, AOV, State Revenue Breakdown, Top Products, and DLQ Quarantine Inspector</text>
+    <text x="550" y="90" text-anchor="middle" fill="#94a3b8" font-size="11">Connected directly to Snowflake ANALYTICS Marts &amp; DuckDB Parquet Storage Engine</text>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: raw
+    tables:
+      - name: orders
+      - name: customers
+      - name: products
+      - name: payments
+
+models:
+  - name: stg_orders
+    description: "Cleaned and standardized orders dataset"
+    columns:
+      - name: order_id
+        description: "Primary key for orders"
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Foreign key referencing customer"
+        tests:
+          - not_null
+      - name: order_amount
+        description: "Order gross monetary value"
+        tests:
+          - not_null
+
+  - name: stg_customers
+    description: "Cleaned customer profile data"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: email
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: "Product catalog table"
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null
+
+  - name: fact_orders
+    description: "Order Fact Table for star schema OLAP queries"
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null
+
+  - name: dim_customer
+    description: "Customer dimension table"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null

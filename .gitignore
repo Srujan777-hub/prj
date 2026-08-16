@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Data Files & Local Lakehouse (large generated raw files ignored for git light repo)
+data/raw/*.csv
+data/raw/*.json
+data/lakehouse/silver/*.parquet
+data/lakehouse/gold/*.parquet
+data/lakehouse/silver/*.csv
+data/lakehouse/gold/*.csv
+data/lakehouse/rejected/*.parquet
+data/lakehouse/rejected/*.csv
+*.duckdb
+
+# dbt
+dbt/target/
+dbt/dbt_packages/
+
+# Environments & IDEs
+.venv
+venv/
+ENV/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Airflow
+airflow/logs/
+airflow/airflow-webserver.pid

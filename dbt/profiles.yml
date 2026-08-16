@@ -1,0 +1,17 @@
+ecommerce_dbt:
+  outputs:
+    dev:
+      type: duckdb
+      path: 'data/lakehouse/ecommerce_warehouse.duckdb'
+      threads: 4
+    snowflake_prod:
+      type: snowflake
+      account: "xy12345.us-east-1"
+      user: "DE_AIRFLOW_USER"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD', 'SecretPass123') }}"
+      role: "TRANSFORMER"
+      database: "ECOMMERCE_DB"
+      warehouse: "COMPUTE_WH"
+      schema: "ANALYTICS"
+      threads: 8
+  target: dev
