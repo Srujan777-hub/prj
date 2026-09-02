@@ -227,6 +227,25 @@
             border: 1px solid rgba(244, 63, 94, 0.3);
         }
 
+        .tag-critical {
+            background: rgba(244, 63, 94, 0.2);
+            color: #ff3366;
+            border: 1px solid #ff3366;
+            font-weight: 800;
+        }
+
+        .tag-high {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--accent-amber);
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .tag-medium {
+            background: rgba(6, 182, 212, 0.15);
+            color: var(--accent-cyan);
+            border: 1px solid rgba(6, 182, 212, 0.3);
+        }
+
         .tag-success {
             background: rgba(16, 185, 129, 0.15);
             color: var(--accent-emerald);
@@ -285,6 +304,16 @@
             <div class="kpi-value" id="kpi-dlq">0.60%</div>
             <div class="kpi-sub warning">120 Orders Quarantine-Isolated</div>
         </div>
+        <div class="kpi-card">
+            <div class="kpi-title">Security & Fraud Alerts</div>
+            <div class="kpi-value" id="kpi-fraud" style="color: #ff3366;">142 Active</div>
+            <div class="kpi-sub">Real-Time Anomaly Protection</div>
+        </div>
+        <div class="kpi-card">
+            <div class="kpi-title">DLQ Auto-Remediated Yield</div>
+            <div class="kpi-value" id="kpi-salvaged" style="color: var(--accent-emerald);">$178,240.00</div>
+            <div class="kpi-sub">95.1% Auto-Recovery Rate</div>
+        </div>
     </div>
 
     <!-- Charts Section 1 -->
@@ -312,6 +341,113 @@
             <div class="chart-title">Revenue Distribution by State</div>
             <canvas id="stateRevenueChart" height="140"></canvas>
         </div>
+    </div>
+
+    <!-- Real-Time Fraud & Anomaly Intelligence -->
+    <div class="grid-2col" style="margin-bottom: 24px;">
+        <div class="chart-card">
+            <div class="chart-title">Fraud Risk Tier Distribution</div>
+            <canvas id="fraudRiskTierChart" height="140"></canvas>
+        </div>
+        <div class="chart-card">
+            <div class="chart-title">Detected Anomaly Vectors (Outliers & Velocity)</div>
+            <canvas id="anomalyVectorsChart" height="140"></canvas>
+        </div>
+    </div>
+
+    <!-- Live Fraud & Anomaly Security Alerts Feed -->
+    <div class="table-container" style="margin-bottom: 24px;">
+        <div class="chart-title">
+            <span>Real-Time Security & Fraud Alerts Feed (Circuit Gated)</span>
+            <span style="font-size: 0.8rem; color: var(--accent-rose);">Active ML Risk Scoring: [HIGH | CRITICAL]</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Alert ID</th>
+                    <th>Order ID</th>
+                    <th>Customer ID</th>
+                    <th>Order Amount</th>
+                    <th>Risk Score</th>
+                    <th>Risk Tier</th>
+                    <th>Action Taken</th>
+                    <th>Anomaly Vector Description</th>
+                </tr>
+            </thead>
+            <tbody id="fraud-alerts-body">
+                <tr>
+                    <td>ALT-FRD-1001</td>
+                    <td>500124</td>
+                    <td>8921</td>
+                    <td>$4,890.50</td>
+                    <td><span style="color: #ff3366; font-weight: 700;">95.0</span></td>
+                    <td><span class="status-tag tag-critical">CRITICAL</span></td>
+                    <td><span class="status-tag tag-rejected">BLOCK_TRANSACTION</span></td>
+                    <td>HIGH_VALUE_OUTLIER | VELOCITY_BURST (4 orders in 30 mins)</td>
+                </tr>
+                <tr>
+                    <td>ALT-FRD-1002</td>
+                    <td>500298</td>
+                    <td>1432</td>
+                    <td>$2,450.00</td>
+                    <td><span style="color: var(--accent-amber); font-weight: 700;">75.0</span></td>
+                    <td><span class="status-tag tag-high">HIGH</span></td>
+                    <td><span class="status-tag tag-high">MANUAL_FRAUD_REVIEW</span></td>
+                    <td>HIGH_VALUE_OUTLIER (Z-Score: 3.4)</td>
+                </tr>
+                <tr>
+                    <td>ALT-FRD-1003</td>
+                    <td>500642</td>
+                    <td>3109</td>
+                    <td>$890.00</td>
+                    <td><span style="color: var(--accent-cyan); font-weight: 700;">60.0</span></td>
+                    <td><span class="status-tag tag-medium">MEDIUM</span></td>
+                    <td><span class="status-tag tag-medium">CHALLENGE_2FA_AUTH</span></td>
+                    <td>PAYMENT_RETRY_ABUSE (2 failures)</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- DLQ Automated Remediation Summary -->
+    <div class="table-container" style="margin-bottom: 24px;">
+        <div class="chart-title">
+            <span>DLQ Automated Remediation & Capital Recovery Telemetry</span>
+            <span style="font-size: 0.8rem; color: var(--accent-emerald);">Self-Healing Lakehouse Architecture</span>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Quarantined Entity</th>
+                    <th>Quarantined Total</th>
+                    <th>Auto-Remediated</th>
+                    <th>Permanent Failures</th>
+                    <th>Recovery Rate (%)</th>
+                    <th>Salvaged Monetary Value</th>
+                    <th>Remediation Strategy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ORDERS</td>
+                    <td>120</td>
+                    <td>115</td>
+                    <td>5</td>
+                    <td><span style="color: var(--accent-emerald); font-weight: 700;">95.8%</span></td>
+                    <td>$168,420.50</td>
+                    <td>Negative Sign Inversion & Guest Deterministic Mapping</td>
+                </tr>
+                <tr>
+                    <td>PAYMENTS</td>
+                    <td>80</td>
+                    <td>76</td>
+                    <td>4</td>
+                    <td><span style="color: var(--accent-emerald); font-weight: 700;">95.0%</span></td>
+                    <td>$9,820.00</td>
+                    <td>Lineage Cross-Referencing & Synthetic ID Synthesis</td>
+                </tr>
+            </tbody>
+        </table>
     </div>
 
     <!-- DLQ Quarantine Monitor -->
@@ -438,6 +574,46 @@
                     label: 'Revenue ($)',
                     data: [540000, 480000, 410000, 360000, 320000, 290000, 240000, 210000],
                     backgroundColor: '#10b981',
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { display: false }, ticks: { color: '#94a3b8' } },
+                    y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } }
+                }
+            }
+        });
+
+        // Fraud Risk Tier Doughnut Chart
+        const ctxFraudRisk = document.getElementById('fraudRiskTierChart').getContext('2d');
+        new Chart(ctxFraudRisk, {
+            type: 'doughnut',
+            data: {
+                labels: ['Critical (>80)', 'High (60-80)', 'Medium (35-60)', 'Low (<35)'],
+                datasets: [{
+                    data: [18, 46, 78, 320],
+                    backgroundColor: ['#ff3366', '#f59e0b', '#06b6d4', '#10b981']
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { position: 'bottom', labels: { color: '#94a3b8' } } }
+            }
+        });
+
+        // Anomaly Vectors Bar Chart
+        const ctxAnomaly = document.getElementById('anomalyVectorsChart').getContext('2d');
+        new Chart(ctxAnomaly, {
+            type: 'bar',
+            data: {
+                labels: ['High Value Outlier', 'Velocity Burst', 'Payment Retry Abuse', 'Disposable Email'],
+                datasets: [{
+                    label: 'Flagged Instances',
+                    data: [52, 38, 29, 23],
+                    backgroundColor: '#f43f5e',
                     borderRadius: 6
                 }]
             },

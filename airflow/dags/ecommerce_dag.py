@@ -78,6 +78,21 @@ with DAG(
         bash_command='python spark/silver_to_gold.py'
     )
 
+    spark_dlq_remediation = BashOperator(
+        task_id='spark_dlq_remediation_recovery',
+        bash_command='python spark/dlq_reprocessor.py'
+    )
+
+    spark_fraud_detection = BashOperator(
+        task_id='spark_anomaly_and_fraud_detector',
+        bash_command='python spark/anomaly_fraud_detector.py'
+    )
+
+    data_quality_gates = BashOperator(
+        task_id='data_quality_circuit_breaker_gates',
+        bash_command='python spark/data_quality_gates.py'
+    )
+
     dbt_run = BashOperator(
         task_id='dbt_transform_models',
         bash_command='cd dbt && dbt run --profiles-dir .'
@@ -96,4 +111,7 @@ with DAG(
     end_pipeline = DummyOperator(task_id='end_pipeline')
 
     # DAG Task Dependency Lineage Flow
-    start_pipeline >> generate_events >> spark_bronze_to_silver >> spark_silver_to_gold >> dbt_run >> dbt_test >> dlq_quality_check >> end_pipeline
+    start_pipeline >> generate_events >> spark_bronze_to_silver
+    spark_bronze_to_silver >> [spark_silver_to_gold, spark_dlq_remediation, spark_fraud_detection]
+    [spark_silver_to_gold, spark_dlq_remediation, spark_fraud_detection] >> data_quality_gates
+    data_quality_gates >> dbt_run >> dbt_test >> dlq_quality_check >> end_pipeline

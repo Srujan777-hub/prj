@@ -25,11 +25,13 @@ An end-to-end, production-grade **Real-Time & Batch E-Commerce Data Platform** d
 - **Idempotency & Event Deduplication**: Zero duplicate counting on event replays using unique `event_id` tracking.
 - **Watermarking & Late-Arriving Events**: 30-minute event-time watermark in PySpark Structured Streaming for state-store memory protection.
 - **Partition Pruning**: Date-partitioned S3 storage (`year=YYYY/month=MM/day=DD`) eliminating costly full table scans.
-- **Dead Letter Queue (DLQ / Quarantine)**: Corrupt or malformed records (null customer IDs, negative payment amounts) are isolated to `rejected/` paths for operational replay without crashing downstream pipelines.
-- **Dimensional Star Schema**: Kimball-style `FACT_ORDERS`, `DIM_CUSTOMER`, `DIM_PRODUCT`, `DIM_PAYMENT`, `DIM_DATE` data warehouse modeling.
+- **Dead Letter Queue (DLQ / Quarantine) & Automated Remediation**: Corrupt records (null customer IDs, negative payment amounts) are isolated to `rejected/` paths, then automatically recovered via deterministic remediation rules (sign inversion correction, guest reconciliation mapping) back into Silver marts.
+- **Real-Time Fraud & Anomaly Detection Engine**: High-velocity bursts, 3-sigma statistical price outliers, and payment failure retry bursts are scored (0-100) and tagged with operational actions (`BLOCK_TRANSACTION`, `MANUAL_FRAUD_REVIEW`, `CHALLENGE_2FA_AUTH`).
+- **Data Quality Circuit Breaker & Observability Gate**: Schema contracts, non-null assertions, uniqueness verification, and volume freshness checks gate promotion into analytical marts.
+- **Dimensional Star Schema & Risk Marts**: Kimball-style `FACT_ORDERS`, `DIM_CUSTOMER`, `DIM_PRODUCT`, `DIM_PAYMENT`, `FACT_FRAUD_ALERTS`, `DIM_RISK_PROFILE` data warehouse modeling.
 - **dbt Transformations & Data Quality Tests**: Staging, intermediate, and dimensional marts with schema assertions (`unique`, `not_null`, foreign keys).
-- **Airflow Orchestration**: Fully automated DAG managing extraction, transformations, warehouse syncing, quality tests, and SLA breach callbacks.
-- **Executive Analytics Dashboard**: Modern interactive dark-mode dashboard visualizing revenue velocity, AOV, state heatmaps, top products, and DLQ quarantine logs.
+- **Airflow Orchestration**: Fully automated DAG managing extraction, transformations, fraud detection, DLQ remediation, warehouse syncing, quality tests, and SLA breach callbacks.
+- **Executive Analytics Dashboard**: Modern interactive dark-mode dashboard visualizing revenue velocity, AOV, state heatmaps, top products, live fraud alerts feed, and DLQ remediation telemetry.
 
 ---
 
@@ -39,34 +41,39 @@ An end-to-end, production-grade **Real-Time & Batch E-Commerce Data Platform** d
 ecommerce-data-platform/
 ├── README.md                          # Production Repository Guide
 ├── requirements.txt                   # Dependency Specification
+├── verify_platform.py                 # End-to-End Platform Verification Test Suite
 ├── data_generator/
 │   └── generate_dataset.py            # Synthetic Multi-Entity Generator with Edge Cases
 ├── spark/
 │   ├── bronze_to_silver.py            # Cleans Raw Data, Deduplicates, Partitioning, DLQ Quarantine
 │   ├── silver_to_gold.py              # Aggregates Daily Sales, Customer LTV, Product KPIs
 │   ├── streaming_orders.py            # Structured Streaming Consumer with 30m Watermark
-│   └── checkpoint_manager.py          # High-Water Mark State Control Manager
+│   ├── checkpoint_manager.py          # High-Water Mark State Control Manager
+│   ├── anomaly_fraud_detector.py      # Real-Time Fraud & Anomaly Detection Engine
+│   ├── dlq_reprocessor.py             # Automated DLQ Remediation & Capital Recovery
+│   └── data_quality_gates.py          # Data Quality Circuit Breaker & Observability Gate
 ├── kafka/
 │   ├── order_producer.py              # Order Stream Event Producer
 │   └── payment_producer.py            # Payment Stream Event Producer
 ├── sql/
 │   ├── 01_ddl_snowflake_schemas.sql   # Snowflake Database & Schema Setup
 │   ├── 02_star_schema_marts.sql       # Star Schema DDL
-│   └── 03_analytics_queries.sql       # Analytical SQL Queries
+│   ├── 03_analytics_queries.sql       # Analytical SQL Queries
+│   └── 04_fraud_and_anomaly_analytics.sql # Fraud & DLQ Recovery Analytics Queries
 ├── dbt/
 │   ├── dbt_project.yml                # dbt Configuration
 │   ├── profiles.yml                   # DuckDB & Snowflake Profiles
 │   └── models/
 │       ├── staging/                   # stg_orders, stg_customers, stg_products, stg_payments
 │       ├── intermediate/              # int_orders_enriched
-│       └── marts/                     # fact_orders, dim_customer, dim_product, dim_payment
+│       └── marts/                     # fact_orders, dim_customer, dim_product, fact_fraud_alerts, dim_risk_profile
 ├── airflow/
 │   └── dags/
 │       └── ecommerce_dag.py           # Production Airflow Orchestration DAG
 ├── docker/
 │   └── docker-compose.yml             # Kafka, Zookeeper, MinIO, Postgres, Airflow Containers
 ├── dashboard/
-│   └── index.html                     # Executive BI Dashboard
+│   └── index.html                     # Executive BI Dashboard with Security Intelligence
 └── docs/
     ├── architecture_diagram.svg       # Architecture Lineage Diagram
     ├── data_model.md                  # Star Schema ERD & Data Dictionary
@@ -91,17 +98,30 @@ python spark/silver_to_gold.py
 ### 3. Run Real-Time Stream Consumer (Watermarking & Deduplication)
 ```bash
 python spark/streaming_orders.py
+python spark/checkpoint_manager.py
 ```
 
-### 4. Run dbt Transformations & Data Quality Tests
+### 4. Execute Fraud Detection, DLQ Remediation & Data Quality Gates
+```bash
+python spark/anomaly_fraud_detector.py
+python spark/dlq_reprocessor.py
+python spark/data_quality_gates.py
+```
+
+### 5. Run Full End-to-End Verification Test Suite
+```bash
+python verify_platform.py
+```
+
+### 6. Run dbt Transformations & Data Quality Tests
 ```bash
 cd dbt
 dbt run --profiles-dir .
 dbt test --profiles-dir .
 ```
 
-### 5. Launch Executive BI Dashboard
-Open `dashboard/index.html` in any web browser to view live KPIs, revenue charts, and DLQ quarantine logs.
+### 7. Launch Executive BI Dashboard
+Open `dashboard/index.html` in any web browser to view live KPIs, revenue charts, fraud alert feeds, and DLQ auto-remediation telemetry.
 
 ---
 

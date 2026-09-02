@@ -28,6 +28,7 @@ data/lakehouse/silver/*.parquet
 data/lakehouse/gold/*.parquet
 data/lakehouse/silver/*.csv
 data/lakehouse/gold/*.csv
+data/lakehouse/gold/*.json
 data/lakehouse/rejected/*.parquet
 data/lakehouse/rejected/*.csv
 *.duckdb

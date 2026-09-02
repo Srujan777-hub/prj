@@ -39,6 +39,9 @@ if __name__ == "__main__":
     run_step("3. Silver -> Gold Analytics Aggregations", ["spark/silver_to_gold.py"])
     run_step("4. Real-Time Streaming Ingestion & Watermarking", ["spark/streaming_orders.py"])
     run_step("5. High-Watermark Checkpoint Manager", ["spark/checkpoint_manager.py"])
+    run_step("6. Real-Time Fraud & Anomaly Detection", ["spark/anomaly_fraud_detector.py"])
+    run_step("7. Automated DLQ Remediation & Recovery", ["spark/dlq_reprocessor.py"])
+    run_step("8. Data Quality Circuit Breaker & Observability Gate", ["spark/data_quality_gates.py"])
     
     print("\n==========================================")
     print("ALL PLATFORM PIPELINES VERIFIED & OPERATIONAL!")

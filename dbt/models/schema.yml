@@ -67,3 +67,24 @@ models:
         tests:
           - unique
           - not_null
+
+  - name: fact_fraud_alerts
+    description: "Fraud & anomaly intelligence fact table for transactional security"
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+      - name: customer_id
+        tests:
+          - not_null
+      - name: computed_risk_score
+        tests:
+          - not_null
+
+  - name: dim_risk_profile
+    description: "Customer behavioral risk and trust profiling dimension"
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
